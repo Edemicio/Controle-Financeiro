@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Controle Financeiro</title>
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div id="root" class="container mt-4"></div>
+
+  <!-- React e ReactDOM -->
+  <script
+    src="https://unpkg.com/react@18/umd/react.development.js"
+    crossorigin
+  ></script>
+  <script
+    src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"
+    crossorigin
+  ></script>
+
+  <!-- Babel para interpretar JSX no navegador -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- Bootstrap JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+  ></script>
+
+  <!-- Código React -->
+  <script type="text/babel">
+    // Componente principal do sistema
+    function App() {
+      const [receitas, setReceitas] = React.useState([]);
+      const [valorReceita, setValorReceita] = React.useState('');
+
+      // Função para adicionar receita
+      function adicionarReceita() {
+        if (valorReceita.trim() === '' || isNaN(valorReceita)) {
+          alert('Informe um valor numérico válido para a receita.');
+          return;
+        }
+        setReceitas([...receitas, parseFloat(valorReceita)]);
+        setValorReceita('');
+      }
+
+      return (
+        <div>
+          <h1 className="mb-4">Controle Financeiro</h1>
+
+          <div className="mb-3">
+            <label htmlFor="inputReceita" className="form-label">
+              Nova Receita (R$)
+            </label>
+            <input
+              type="text"
+              id="inputReceita"
+              className="form-control"
+              value={valorReceita}
+              onChange={(e) => setValorReceita(e.target.value)}
+              placeholder="Digite o valor da receita"
+            />
+          </div>
+          <button className="btn btn-primary mb-4" onClick={adicionarReceita}>
+            Adicionar Receita
+          </button>
+
+          <h2>Receitas Registradas</h2>
+          <ul className="list-group">
+            {receitas.map((valor, index) => (
+              <li key={index} className="list-group-item">
+                R$ {valor.toFixed(2)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    // Renderiza o componente na div root
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
